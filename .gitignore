@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+data/*.json
+data/conversations/
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/

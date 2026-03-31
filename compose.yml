@@ -1,0 +1,15 @@
+services:
+  api2cursor-ts:
+    build: .
+    ports:
+      - "${PROXY_PORT:-3029}:${PROXY_PORT:-3029}"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:${PROXY_PORT:-3029}/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
